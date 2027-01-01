@@ -34,37 +34,3 @@ resource "aws_instance" "web" {
   }
 }
 
-resource "terraform_data" "configure_web" {
-  triggers_replace = [
-    aws_instance.web.id,
-    filesha256("${path.module}/nginx.conf")
-  ]
-
-  connection {
-    type        = "ssh"
-    user        = "root"
-    host        = "127.0.0.1"
-    port        = 2200
-    private_key = file("${path.module}/floci-ec2-key")
-    timeout     = "5m"
-  }
-
-  provisioner "remote-exec" {
-    inline = [
-      "dnf install -y nginx",
-      "mkdir -p /etc/nginx/conf.d"
-    ]
-  }
-
-  provisioner "file" {
-    source      = "${path.module}/nginx.conf"
-    destination = "/etc/nginx/conf.d/default.conf"
-  }
-
-  provisioner "remote-exec" {
-    inline = [
-      "nginx -t",
-      "if [ -s /run/nginx.pid ] && kill -0 \"$(cat /run/nginx.pid)\" 2>/dev/null; then nginx -s reload; else rm -f /run/nginx.pid; nginx; fi"
-    ]
-  }
-}

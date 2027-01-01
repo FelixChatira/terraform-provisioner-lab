@@ -4,24 +4,27 @@
 # Terraform state
 *.tfstate
 *.tfstate.*
-
-# Terraform plans
 *.tfplan
-tfplan
 
-# Terraform logs
-*.log
+# Terraform crash logs
 crash.log
 crash.*.log
 
-# SSH keys
-floci-ec2-key
-floci-ec2-key.pub
-
-# Local variables and overrides
+# Local variable files
 *.tfvars
 *.tfvars.json
+
+# Terraform overrides
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Local SSH credentials
+floci-ec2-key
+floci-ec2-key.pub
+
+# Local debug logs and saved plans
+*.log
+tfplan
+*.tfplan
